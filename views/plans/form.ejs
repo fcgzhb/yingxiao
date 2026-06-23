@@ -1,0 +1,49 @@
+<h4 class="mb-3"><i class="bi bi-clipboard-plus-fill"></i> <% if(item){ %>编辑执行计划<% }else{ %>新增执行计划<% } %></h4>
+
+<form method="post" action="<%= action %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">计划名称 <span class="text-danger">*</span></label>
+      <input type="text" name="plan_name" class="form-control" required value="<%= item ? item.plan_name : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">执行状态</label>
+      <select name="status" class="form-select">
+        <option value="待执行" <% if(!item || item.status==='待执行'){ %>selected<% } %>>待执行</option>
+        <option value="执行中" <% if(item && item.status==='执行中'){ %>selected<% } %>>执行中</option>
+        <option value="已完成" <% if(item && item.status==='已完成'){ %>selected<% } %>>已完成</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">视图模式</label>
+      <select name="view_mode" class="form-select">
+        <option value="列表" <% if(!item || item.view_mode==='列表'){ %>selected<% } %>>列表</option>
+        <option value="日历" <% if(item && item.view_mode==='日历'){ %>selected<% } %>>日历</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">关联渠道</label>
+      <input type="text" name="associated_channels" class="form-control" placeholder="多个渠道用逗号分隔" value="<%= item ? item.associated_channels : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">开始日期</label>
+      <input type="date" name="start_date" class="form-control" value="<%= item ? item.start_date : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">效率评分</label>
+      <input type="text" name="efficiency_score" class="form-control" value="<%= item ? item.efficiency_score : '' %>">
+    </div>
+    <div class="col-12">
+      <label class="form-label">计划描述</label>
+      <textarea name="description" class="form-control" rows="3"><%= item ? item.description : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label">备注</label>
+      <textarea name="notes" class="form-control" rows="2"><%= item ? item.notes : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 确定</button>
+      <a href="/plans" class="btn btn-secondary">取消</a>
+    </div>
+  </div>
+</form>

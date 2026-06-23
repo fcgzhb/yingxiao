@@ -1,0 +1,48 @@
+<h4 class="mb-3"><i class="bi bi-wallet2"></i> <% if(item){ %>编辑预算<% }else{ %>新增预算<% } %></h4>
+
+<form method="post" action="<%= action %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">预算ID</label>
+      <input type="text" name="budget_id" class="form-control" value="<%= item ? item.budget_id : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">活动名称 <span class="text-danger">*</span></label>
+      <input type="text" name="activity_name" class="form-control" required value="<%= item ? item.activity_name : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">部门</label>
+      <input type="text" name="department" class="form-control" value="<%= item ? item.department : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">预算类型</label>
+      <select name="budget_type" class="form-select">
+        <option value="">请选择</option>
+        <option value="活动预算" <% if(item && item.budget_type==='活动预算'){ %>selected<% } %>>活动预算</option>
+        <option value="季度预算" <% if(item && item.budget_type==='季度预算'){ %>selected<% } %>>季度预算</option>
+        <option value="月度预算" <% if(item && item.budget_type==='月度预算'){ %>selected<% } %>>月度预算</option>
+        <option value="年度预算" <% if(item && item.budget_type==='年度预算'){ %>selected<% } %>>年度预算</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">活动类别</label>
+      <input type="text" name="activity_categories" class="form-control" value="<%= item ? item.activity_categories : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">开始日期</label>
+      <input type="date" name="start_date" class="form-control" value="<%= item ? item.start_date : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">风险评分</label>
+      <input type="text" name="risk_score" class="form-control" value="<%= item ? item.risk_score : '' %>">
+    </div>
+    <div class="col-12">
+      <label class="form-label">预算描述</label>
+      <textarea name="budget_description" class="form-control" rows="3"><%= item ? item.budget_description : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 确定</button>
+      <a href="/budgets" class="btn btn-secondary">取消</a>
+    </div>
+  </div>
+</form>

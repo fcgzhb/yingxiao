@@ -1,0 +1,62 @@
+<%
+function statusBadge(s) {
+  if (['正常','active','已发布','执行中','进行中'].includes(s)) return 'success';
+  if (['待启动','待执行','草稿','审核中'].includes(s)) return 'warning';
+  if (['停用','inactive','已结束'].includes(s)) return 'secondary';
+  if (s === '已完成') return 'info';
+  return 'secondary';
+}
+%>
+
+<h4 class="mb-3"><i class="bi bi-file-earmark-text-fill"></i> 内容库管理</h4>
+
+<form method="get" class="d-flex gap-2 mb-3 align-items-center">
+  <input type="text" name="q" class="form-control form-control-sm" style="max-width:250px" placeholder="搜索标题/描述/标签..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+  <select name="content_type" class="form-select form-select-sm" style="width:auto">
+    <option value="">全部类型</option>
+    <option value="文章" <% if(typeof content_type!=='undefined' && content_type==='文章'){ %>selected<% } %>>文章</option>
+    <option value="图片" <% if(typeof content_type!=='undefined' && content_type==='图片'){ %>selected<% } %>>图片</option>
+    <option value="视频" <% if(typeof content_type!=='undefined' && content_type==='视频'){ %>selected<% } %>>视频</option>
+    <option value="文档" <% if(typeof content_type!=='undefined' && content_type==='文档'){ %>selected<% } %>>文档</option>
+  </select>
+  <select name="content_status" class="form-select form-select-sm" style="width:auto">
+    <option value="">全部状态</option>
+    <option value="草稿" <% if(typeof content_status!=='undefined' && content_status==='草稿'){ %>selected<% } %>>草稿</option>
+    <option value="审核中" <% if(typeof content_status!=='undefined' && content_status==='审核中'){ %>selected<% } %>>审核中</option>
+    <option value="已发布" <% if(typeof content_status!=='undefined' && content_status==='已发布'){ %>selected<% } %>>已发布</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> 搜索</button>
+  <a href="/contents/create" class="btn btn-success btn-sm ms-auto"><i class="bi bi-plus-lg"></i> 新建</a>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>ID</th><th>内容标题</th><th>内容类型</th><th>状态</th><th>标签</th><th>互动评分</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+      <% if (contents && contents.length > 0) { %>
+        <% contents.forEach(function(c) { %>
+        <tr>
+          <td><%= c.id %></td>
+          <td><%= c.content_title %></td>
+          <td><%= c.content_type || '-' %></td>
+          <td><span class="badge bg-<%= statusBadge(c.content_status) %>"><%= c.content_status %></span></td>
+          <td><%= c.content_tags || '-' %></td>
+          <td><%= c.engagement_score || '-' %></td>
+          <td>
+            <a href="/contents/edit/<%= c.id %>" class="btn btn-outline-primary btn-sm">编辑</a>
+            <form method="post" action="/contents/delete/<%= c.id %>" style="display:inline">
+              <button type="submit" class="btn btn-danger btn-sm" data-confirm="确定删除该内容？">删除</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      <% } else { %>
+        <tr><td colspan="7" class="text-center text-muted py-4">暂无数据</td></tr>
+      <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

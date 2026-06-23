@@ -1,0 +1,65 @@
+<%
+function statusBadge(s) {
+  if (['正常','active','已发布','执行中','进行中'].includes(s)) return 'success';
+  if (['待启动','待执行','草稿','审核中'].includes(s)) return 'warning';
+  if (['停用','inactive','已结束'].includes(s)) return 'secondary';
+  if (s === '已完成') return 'info';
+  return 'secondary';
+}
+
+function riskBadge(s) {
+  var n = parseInt(s);
+  if (isNaN(n)) return 'secondary';
+  if (n >= 70) return 'danger';
+  if (n >= 40) return 'warning';
+  return 'success';
+}
+%>
+
+<h4 class="mb-3"><i class="bi bi-piggy-bank-fill"></i> 预算控制管理</h4>
+
+<form method="get" class="d-flex gap-2 mb-3 align-items-center">
+  <input type="text" name="q" class="form-control form-control-sm" style="max-width:250px" placeholder="搜索活动名称/部门..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+  <select name="budget_type" class="form-select form-select-sm" style="width:auto">
+    <option value="">全部类型</option>
+    <option value="活动预算" <% if(typeof budget_type!=='undefined' && budget_type==='活动预算'){ %>selected<% } %>>活动预算</option>
+    <option value="季度预算" <% if(typeof budget_type!=='undefined' && budget_type==='季度预算'){ %>selected<% } %>>季度预算</option>
+    <option value="月度预算" <% if(typeof budget_type!=='undefined' && budget_type==='月度预算'){ %>selected<% } %>>月度预算</option>
+    <option value="年度预算" <% if(typeof budget_type!=='undefined' && budget_type==='年度预算'){ %>selected<% } %>>年度预算</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> 搜索</button>
+  <a href="/budgets/create" class="btn btn-success btn-sm ms-auto"><i class="bi bi-plus-lg"></i> 新建</a>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>ID</th><th>预算ID</th><th>活动名称</th><th>部门</th><th>预算类型</th><th>开始日期</th><th>风险评分</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+      <% if (budgets && budgets.length > 0) { %>
+        <% budgets.forEach(function(b) { %>
+        <tr>
+          <td><%= b.id %></td>
+          <td><%= b.budget_id || '-' %></td>
+          <td><%= b.activity_name %></td>
+          <td><%= b.department || '-' %></td>
+          <td><%= b.budget_type || '-' %></td>
+          <td><%= b.start_date || '-' %></td>
+          <td><span class="badge bg-<%= riskBadge(b.risk_score) %>"><%= b.risk_score || '-' %></span></td>
+          <td>
+            <a href="/budgets/edit/<%= b.id %>" class="btn btn-outline-primary btn-sm">编辑</a>
+            <form method="post" action="/budgets/delete/<%= b.id %>" style="display:inline">
+              <button type="submit" class="btn btn-danger btn-sm" data-confirm="确定删除该预算？">删除</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      <% } else { %>
+        <tr><td colspan="8" class="text-center text-muted py-4">暂无数据</td></tr>
+      <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<h4 class="mb-3"><i class="bi bi-chat-square-plus-fill"></i> <% if(item){ %>编辑反馈<% }else{ %>新增反馈<% } %></h4>
+
+<form method="post" action="<%= action %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">反馈编号</label>
+      <input type="text" name="feedback_id" class="form-control" value="<%= item ? item.feedback_id : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">客户姓名 <span class="text-danger">*</span></label>
+      <input type="text" name="customer_name" class="form-control" required value="<%= item ? item.customer_name : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">客户邮箱</label>
+      <input type="email" name="customer_email" class="form-control" value="<%= item ? item.customer_email : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">反馈类型</label>
+      <select name="feedback_type" class="form-select">
+        <option value="">请选择</option>
+        <option value="产品建议" <% if(item && item.feedback_type==='产品建议'){ %>selected<% } %>>产品建议</option>
+        <option value="投诉" <% if(item && item.feedback_type==='投诉'){ %>selected<% } %>>投诉</option>
+        <option value="服务评价" <% if(item && item.feedback_type==='服务评价'){ %>selected<% } %>>服务评价</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">反馈渠道</label>
+      <input type="text" name="feedback_channels" class="form-control" value="<%= item ? item.feedback_channels : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">反馈日期</label>
+      <input type="date" name="feedback_date" class="form-control" value="<%= item ? item.feedback_date : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">情感评分</label>
+      <input type="text" name="sentiment_score" class="form-control" value="<%= item ? item.sentiment_score : '' %>">
+    </div>
+    <div class="col-12">
+      <label class="form-label">反馈内容</label>
+      <textarea name="feedback_content" class="form-control" rows="3"><%= item ? item.feedback_content : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label">反馈分析</label>
+      <textarea name="response_analysis" class="form-control" rows="2"><%= item ? item.response_analysis : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 确定</button>
+      <a href="/feedbacks" class="btn btn-secondary">取消</a>
+    </div>
+  </div>
+</form>

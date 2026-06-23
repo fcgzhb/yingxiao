@@ -1,0 +1,130 @@
+<%
+function statusBadge(s) {
+  if (['正常','active','已发布','执行中','进行中'].includes(s)) return 'success';
+  if (['待启动','待执行','草稿','审核中'].includes(s)) return 'warning';
+  if (['停用','inactive','已结束'].includes(s)) return 'secondary';
+  if (s === '已完成') return 'info';
+  return 'secondary';
+}
+%>
+
+<h4 class="mb-3"><i class="bi bi-speedometer2"></i> 控制台</h4>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/users" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-people fs-2 text-primary"></i>
+        <h6 class="mt-2 mb-0">用户管理</h6>
+        <h3 class="text-primary mb-0"><%= userCount %></h3>
+      </div>
+    </a>
+  </div>
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/activities" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-calendar-event fs-2 text-success"></i>
+        <h6 class="mt-2 mb-0">活动策略</h6>
+        <h3 class="text-success mb-0"><%= activityCount %></h3>
+      </div>
+    </a>
+  </div>
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/channels" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-share fs-2 text-info"></i>
+        <h6 class="mt-2 mb-0">渠道配置</h6>
+        <h3 class="text-info mb-0"><%= channelCount %></h3>
+      </div>
+    </a>
+  </div>
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/contents" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-file-earmark-text fs-2 text-warning"></i>
+        <h6 class="mt-2 mb-0">内容库</h6>
+        <h3 class="text-warning mb-0"><%= contentCount %></h3>
+      </div>
+    </a>
+  </div>
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/plans" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-list-check fs-2 text-danger"></i>
+        <h6 class="mt-2 mb-0">执行计划</h6>
+        <h3 class="text-danger mb-0"><%= planCount %></h3>
+      </div>
+    </a>
+  </div>
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/feedbacks" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-chat-dots fs-2" style="color:#7209b7"></i>
+        <h6 class="mt-2 mb-0">反馈收集</h6>
+        <h3 style="color:#7209b7" class="mb-0"><%= feedbackCount %></h3>
+      </div>
+    </a>
+  </div>
+  <div class="col-lg col-md-4 col-sm-6">
+    <a href="/budgets" class="text-decoration-none">
+      <div class="card text-center p-3 h-100">
+        <i class="bi bi-piggy-bank fs-2" style="color:#f72585"></i>
+        <h6 class="mt-2 mb-0">预算控制</h6>
+        <h3 style="color:#f72585" class="mb-0"><%= budgetCount %></h3>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header bg-white"><h6 class="mb-0"><i class="bi bi-clock-history"></i> 最近活动</h6></div>
+      <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>ID</th><th>活动名称</th><th>状态</th><th>开始日期</th><th>效果评分</th></tr></thead>
+          <tbody>
+          <% if (recentActivities && recentActivities.length > 0) { %>
+            <% recentActivities.forEach(function(a) { %>
+            <tr>
+              <td><%= a.id %></td>
+              <td><a href="/activities/edit/<%= a.id %>" class="text-decoration-none"><%= a.activity_name %></a></td>
+              <td><span class="badge bg-<%= statusBadge(a.status) %>"><%= a.status %></span></td>
+              <td><%= a.start_date || '-' %></td>
+              <td><%= a.effect_score || '-' %></td>
+            </tr>
+            <% }); %>
+          <% } else { %>
+            <tr><td colspan="5" class="text-center text-muted">暂无数据</td></tr>
+          <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header bg-white"><h6 class="mb-0"><i class="bi bi-chat-left-text"></i> 最近反馈</h6></div>
+      <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>ID</th><th>客户姓名</th><th>反馈类型</th><th>反馈日期</th><th>情感评分</th></tr></thead>
+          <tbody>
+          <% if (recentFeedbacks && recentFeedbacks.length > 0) { %>
+            <% recentFeedbacks.forEach(function(f) { %>
+            <tr>
+              <td><%= f.id %></td>
+              <td><a href="/feedbacks/edit/<%= f.id %>" class="text-decoration-none"><%= f.customer_name %></a></td>
+              <td><%= f.feedback_type %></td>
+              <td><%= f.feedback_date || '-' %></td>
+              <td><%= f.sentiment_score || '-' %></td>
+            </tr>
+            <% }); %>
+          <% } else { %>
+            <tr><td colspan="5" class="text-center text-muted">暂无数据</td></tr>
+          <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

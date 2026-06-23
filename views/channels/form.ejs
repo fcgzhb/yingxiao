@@ -1,0 +1,57 @@
+<h4 class="mb-3"><i class="bi bi-plus-circle-fill"></i> <% if(item){ %>编辑渠道配置<% }else{ %>新增渠道配置<% } %></h4>
+
+<form method="post" action="<%= action %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">渠道名称 <span class="text-danger">*</span></label>
+      <input type="text" name="channel_name" class="form-control" required value="<%= item ? item.channel_name : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">渠道类型</label>
+      <select name="channel_type" class="form-select">
+        <option value="">请选择</option>
+        <option value="社交媒体" <% if(item && item.channel_type==='社交媒体'){ %>selected<% } %>>社交媒体</option>
+        <option value="短视频" <% if(item && item.channel_type==='短视频'){ %>selected<% } %>>短视频</option>
+        <option value="电子邮件" <% if(item && item.channel_type==='电子邮件'){ %>selected<% } %>>电子邮件</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">状态</label>
+      <select name="status" class="form-select">
+        <option value="active" <% if(!item || item.status==='active'){ %>selected<% } %>>active</option>
+        <option value="inactive" <% if(item && item.status==='inactive'){ %>selected<% } %>>inactive</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">是否激活</label>
+      <select name="is_active" class="form-select">
+        <option value="是" <% if(!item || item.is_active==='是'){ %>selected<% } %>>是</option>
+        <option value="否" <% if(item && item.is_active==='否'){ %>selected<% } %>>否</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">权限设置</label>
+      <input type="text" name="permissions" class="form-control" value="<%= item ? item.permissions : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">创建日期</label>
+      <input type="date" name="created_date" class="form-control" value="<%= item ? item.created_date : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">绩效评分</label>
+      <input type="text" name="performance_score" class="form-control" value="<%= item ? item.performance_score : '' %>">
+    </div>
+    <div class="col-12">
+      <label class="form-label">渠道描述</label>
+      <textarea name="description" class="form-control" rows="3"><%= item ? item.description : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label">备注</label>
+      <textarea name="notes" class="form-control" rows="2"><%= item ? item.notes : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 确定</button>
+      <a href="/channels" class="btn btn-secondary">取消</a>
+    </div>
+  </div>
+</form>

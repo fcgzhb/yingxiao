@@ -1,0 +1,60 @@
+<%
+function statusBadge(s) {
+  if (['正常','active','已发布','执行中','进行中'].includes(s)) return 'success';
+  if (['待启动','待执行','草稿','审核中'].includes(s)) return 'warning';
+  if (['停用','inactive','已结束'].includes(s)) return 'secondary';
+  if (s === '已完成') return 'info';
+  return 'secondary';
+}
+%>
+
+<h4 class="mb-3"><i class="bi bi-share-fill"></i> 渠道配置管理</h4>
+
+<form method="get" class="d-flex gap-2 mb-3 align-items-center">
+  <input type="text" name="q" class="form-control form-control-sm" style="max-width:250px" placeholder="搜索渠道名称..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+  <select name="channel_type" class="form-select form-select-sm" style="width:auto">
+    <option value="">全部类型</option>
+    <option value="社交媒体" <% if(typeof channel_type!=='undefined' && channel_type==='社交媒体'){ %>selected<% } %>>社交媒体</option>
+    <option value="短视频" <% if(typeof channel_type!=='undefined' && channel_type==='短视频'){ %>selected<% } %>>短视频</option>
+    <option value="电子邮件" <% if(typeof channel_type!=='undefined' && channel_type==='电子邮件'){ %>selected<% } %>>电子邮件</option>
+  </select>
+  <select name="status" class="form-select form-select-sm" style="width:auto">
+    <option value="">全部状态</option>
+    <option value="active" <% if(typeof status!=='undefined' && status==='active'){ %>selected<% } %>>active</option>
+    <option value="inactive" <% if(typeof status!=='undefined' && status==='inactive'){ %>selected<% } %>>inactive</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> 搜索</button>
+  <a href="/channels/create" class="btn btn-success btn-sm ms-auto"><i class="bi bi-plus-lg"></i> 新建</a>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>ID</th><th>渠道名称</th><th>渠道类型</th><th>状态</th><th>是否激活</th><th>绩效评分</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+      <% if (channels && channels.length > 0) { %>
+        <% channels.forEach(function(c) { %>
+        <tr>
+          <td><%= c.id %></td>
+          <td><%= c.channel_name %></td>
+          <td><%= c.channel_type || '-' %></td>
+          <td><span class="badge bg-<%= statusBadge(c.status) %>"><%= c.status %></span></td>
+          <td><%= c.is_active || '-' %></td>
+          <td><%= c.performance_score || '-' %></td>
+          <td>
+            <a href="/channels/edit/<%= c.id %>" class="btn btn-outline-primary btn-sm">编辑</a>
+            <form method="post" action="/channels/delete/<%= c.id %>" style="display:inline">
+              <button type="submit" class="btn btn-danger btn-sm" data-confirm="确定删除该渠道？">删除</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      <% } else { %>
+        <tr><td colspan="7" class="text-center text-muted py-4">暂无数据</td></tr>
+      <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

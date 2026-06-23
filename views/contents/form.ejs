@@ -1,0 +1,48 @@
+<h4 class="mb-3"><i class="bi bi-file-plus-fill"></i> <% if(item){ %>编辑内容<% }else{ %>新增内容<% } %></h4>
+
+<form method="post" action="<%= action %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">内容标题 <span class="text-danger">*</span></label>
+      <input type="text" name="content_title" class="form-control" required value="<%= item ? item.content_title : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">内容类型</label>
+      <select name="content_type" class="form-select">
+        <option value="">请选择</option>
+        <option value="文章" <% if(item && item.content_type==='文章'){ %>selected<% } %>>文章</option>
+        <option value="图片" <% if(item && item.content_type==='图片'){ %>selected<% } %>>图片</option>
+        <option value="视频" <% if(item && item.content_type==='视频'){ %>selected<% } %>>视频</option>
+        <option value="文档" <% if(item && item.content_type==='文档'){ %>selected<% } %>>文档</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">内容状态</label>
+      <select name="content_status" class="form-select">
+        <option value="草稿" <% if(!item || item.content_status==='草稿'){ %>selected<% } %>>草稿</option>
+        <option value="审核中" <% if(item && item.content_status==='审核中'){ %>selected<% } %>>审核中</option>
+        <option value="已发布" <% if(item && item.content_status==='已发布'){ %>selected<% } %>>已发布</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">内容标签</label>
+      <input type="text" name="content_tags" class="form-control" placeholder="多个标签用逗号分隔" value="<%= item ? item.content_tags : '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">互动评分</label>
+      <input type="text" name="engagement_score" class="form-control" value="<%= item ? item.engagement_score : '' %>">
+    </div>
+    <div class="col-12">
+      <label class="form-label">内容描述</label>
+      <textarea name="content_description" class="form-control" rows="3"><%= item ? item.content_description : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label">内容备注</label>
+      <textarea name="content_notes" class="form-control" rows="2"><%= item ? item.content_notes : '' %></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 确定</button>
+      <a href="/contents" class="btn btn-secondary">取消</a>
+    </div>
+  </div>
+</form>
